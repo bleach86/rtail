@@ -57,14 +57,28 @@ rtail -z file_with_nul_lines.txt
 
 ## Options
 
-- `-n, --lines <NUM>`: Output the last NUM lines, or use `+NUM` to start from line NUM.
-- `-c, --bytes <NUM>`: Output the last NUM bytes, or use
-  `+NUM` to start from byte NUM.
+- `-n, --lines <NUM>`: Output the last NUM lines (default 10), or use `+NUM`
+  to start from line NUM.
+- `-c, --bytes <NUM>`: Output the last NUM bytes, or use `+NUM` to start from
+  byte NUM.
 - `-f, --follow`: Output appended data as the file grows.
 - `--pid <PID>`: With `-f`, terminate after process ID PID dies.
 - `--follow-name`: Follow the file by name, useful for log rotation.
-- `-q, --quiet`: Never output headers giving file names.
-- `-v, --verbose`: Always output headers giving file names.
 - `-z, --zero-terminated`: Line delimiter is NUL, not newline.
-- `--verbose`: Always output headers giving file names.
+- `-v, --verbose`: Always output headers giving file names.
 - `-q, --quiet`, `--silent`: Never output headers giving file names.
+- `-h, --help`: Print help.
+- `-V, --version`: Print version.
+
+As in GNU tail, `-NUM` or `+NUM` as the only option, followed by at most one
+file, is the same as `-n NUM` or `-n +NUM`: `rtail -20 file.txt`. A `c` after
+NUM counts bytes instead, `b` counts 512-byte blocks, and `f` follows.
+
+A FILENAME of `-` reads standard input.
+
+## License
+
+rtail is free software: you can redistribute it and/or modify it under the
+terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. See [LICENSE](LICENSE).
