@@ -1,4 +1,3 @@
-use clap::Parser;
 use std::{
     env::home_dir,
     fs::File,
@@ -18,6 +17,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .unwrap_or(vec!["stdin".to_string()])
         .into_iter()
         .map(|in_file| {
+            // "-" is standard input, as in GNU tail
+            if in_file == "-" {
+                return "stdin".to_string();
+            }
             if in_file.starts_with('~') {
                 if let Some(home_path) = home_dir() {
                     return in_file.replacen('~', &home_path.to_string_lossy(), 1);
