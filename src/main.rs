@@ -2,12 +2,11 @@ use clap::Parser;
 use std::{
     env::home_dir,
     fs::File,
-    io::Read,
     path::{Path, PathBuf},
 };
 
 mod rtail;
-use rtail::{Args, FollowFile, offset_tail, tail_bytes, tail_file};
+use rtail::{Args, FollowFile, offset_tail, tail_bytes, tail_file, tail_stdin};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Args = Args::parse();
@@ -64,20 +63,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     // Process each input file
     for input_file in input_files.clone() {
-        // Open the file
-        let mut file: File = if input_file == "stdin" {
-            // Read from stdin
-            let stdin = std::io::stdin();
-            let handle = stdin.lock();
-            let temp_file_path = "/tmp/rtail_temp_file.txt";
-
-            // Write stdin to a temporary file
-            let mut temp_file = File::create(temp_file_path)?;
-            std::io::copy(&mut handle.take(10 * 1024 * 1024), &mut temp_file)?;
-            File::open(temp_file_path)?
+        // Open the file; stdin is read where it is
+        let file: Option<File> = if input_file == "stdin" {
+            None
         } else {
             match File::open(&input_file) {
-                Ok(f) => f,
+                Ok(f) => Some(f),
                 Err(e) => {
                     eprintln!("Error opening file '{}' for reading: {}", input_file, e);
                     continue;
@@ -94,6 +85,17 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             };
             println!("{}==> {} <==", pre_new_line, input_file);
         }
+
+        let Some(mut file) = file else {
+            tail_stdin(
+                num_lines,
+                is_plus_lines,
+                num_bytes,
+                is_plus_bytes,
+                args.zero_terminated,
+            )?;
+            continue;
+        };
 
         // Call appropriate tail function
         match num_bytes {
