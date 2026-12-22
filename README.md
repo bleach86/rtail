@@ -68,3 +68,10 @@ rtail -z file_with_nul_lines.txt
 - `-z, --zero-terminated`: Line delimiter is NUL, not newline.
 - `--verbose`: Always output headers giving file names.
 - `-q, --quiet`, `--silent`: Never output headers giving file names.
+
+## License
+
+rtail is free software: you can redistribute it and/or modify it under the
+terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. See [LICENSE](LICENSE).

@@ -3,6 +3,7 @@ name = "rtail"
 version = "0.1.0"
 authors = ["bleach86"]
 description = "A Rust implementation of tail"
+license = "GPL-3.0-or-later"
 edition = "2024"
 
 [package.metadata.deb]
